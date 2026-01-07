@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Camila</title>
+
+<link rel="stylesheet" href="flores.css">
+
+<style>
+/* === TU DISEÑO ORIGINAL === */
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;
+display:flex;flex-direction:column;
+justify-content:center;align-items:center;
+font-family:Arial,sans-serif;
+color:#ffe6e6;text-align:center;
+background:
+radial-gradient(circle at 50% 30%, rgba(255,60,0,.35), transparent 60%),
+radial-gradient(circle at 20% 80%, rgba(120,0,0,.4), transparent 60%),
+linear-gradient(135deg,#1a0000,#4a0a0a,#7a1a1a);
+overflow:hidden;padding:20px;
+}
+h1{font-size:clamp(1.3rem,5vw,2rem);text-shadow:0 0 15px rgba(255,60,0,.8)}
+img{width:90%;max-width:320px;border-radius:12px;box-shadow:0 0 30px rgba(255,80,0,.6);margin:20px;display:none}
+button{padding:12px 30px;font-size:1.1rem;border:none;border-radius:35px;margin:8px;cursor:pointer}
+#si{background:linear-gradient(135deg,#ff2a00,#ff6a00);color:white}
+#no{background:linear-gradient(135deg,#3b0000,#6b0000);color:white}
+</style>
+</head>
+
+<body>
+
+<h1 id="texto">¿Todavía quieres que seamos nosotros?</h1>
+
+<img id="img1" src="gato1.jpeg">
+<img id="img2" src="gato2.jpeg">
+<img id="img0" src="gato0.jpeg">
+<img id="img3" src="gato3.jpeg">
+
+<div>
+<button id="si">Sí</button>
+<button id="no">☠️</button>
+</div>
+
+<audio id="musica" src="cancion.mp3"></audio>
+
+<!-- 🌹 ANIMACIÓN DE FLORES OCULTA -->
+<div id="flores" style="display:none">
+  <!-- aquí va TODO el bloque HTML de "Flores y corazones" que me mandaste -->
+</div>
+
+<script src="flores.js"></script>
+
+<script>
+let fase=1,noClicks=0;
+const texto=document.getElementById("texto");
+const si=document.getElementById("si");
+const no=document.getElementById("no");
+const musica=document.getElementById("musica");
+else {
+  texto.innerHTML = "Aquella noche no se me fue del pecho...";
+
+  setTimeout(() => {
+    window.location.href = "flores.html";
+  }, 2000);
+}
+si.onclick=()=>{
+if(fase==1){musica.play();texto.innerHTML="Mañana quiero verte.<br>Sin ruido, sin máscaras,<br>solo tú y yo respirando el mismo momento.";fase=2;}
+else if(fase==2){texto.innerHTML="No quiero promesas grandes.<br>Solo perder el mundo un rato contigo.";fase=3;}
+else if(fase==3){texto.innerHTML="Entonces… ¿me quieres ver mañana a las 3?";document.getElementById("img1").style.display="block";fase=4;}
+
+</script>
+
+</body>
+</html>
